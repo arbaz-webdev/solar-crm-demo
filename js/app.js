@@ -21,26 +21,14 @@
 
   /* ---------- Sign-in ---------- */
   const DEMO = [['admin', 'Administrator', 'Everything incl. team & settings'], ['manager', 'Manager', 'Operations, pricing, reports'], ['sales', 'Sales Executive', 'Leads, quotes, invoices — no costs'], ['warehouse', 'Warehouse', 'Stock, transfers, receiving'], ['accounts', 'Accountant', 'Payments, expenses, reports'], ['tech', 'Technician', 'Installations & warranty jobs']];
-  const loginArt = () => {
-    let s = '<svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">';
-    s += '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d4a37"/><stop offset="1" stop-color="#0a2c22"/></linearGradient><linearGradient id="pvl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a5ea3"/><stop offset="1" stop-color="#0f2d57"/></linearGradient></defs>';
-    s += '<rect width="600" height="420" fill="url(#sky)"/>';
-    s += '<circle cx="455" cy="120" r="70" fill="#f5b100" opacity=".14"/><circle cx="455" cy="120" r="46" fill="#f5b100"/>';
-    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; s += '<line x1="' + (455 + Math.cos(a) * 58) + '" y1="' + (120 + Math.sin(a) * 58) + '" x2="' + (455 + Math.cos(a) * 74) + '" y2="' + (120 + Math.sin(a) * 74) + '" stroke="#f5b100" stroke-width="5" stroke-linecap="round" opacity=".85"/>'; }
-    s += '<path d="M0 330 Q150 290 300 318 T600 300 V420 H0z" fill="#0b3a2c"/>';
-    for (let r = 0; r < 3; r++) for (let c = 0; c < 7; c++) {
-      const x = 40 + c * 62 + r * 26, y = 250 + r * 42;
-      s += '<g transform="translate(' + x + ' ' + y + ') skewX(-22)"><rect width="54" height="34" rx="2" fill="url(#pvl)" stroke="#9cc0ee" stroke-width="1.2"/><path d="M18 0v34M36 0v34M0 17h54" stroke="#6d9bd6" stroke-width=".8" opacity=".8"/></g>';
-    }
-    s += '<path d="M0 420 V390 Q200 360 420 384 T600 372 V420z" fill="#082219"/></svg>';
-    return raw(s);
-  };
   const showLogin = (msg) => {
     SC.me = null; ui.closeAll(); document.title = 'Sign in · ' + SC.db.settings.company.name;
     const c = SC.db.settings.company;
     ui.set(app, h`<div class="login">
-      <section class="login-art">${loginArt()}<div class="login-brand"><span class="logo-sun big">${icon('sun', 30)}</span><div><b>${c.name}</b><small>${c.tagline}</small></div></div>
-        <ul class="login-points"><li>${icon('panel', 18)}Design systems and quote in minutes</li><li>${icon('layers', 18)}Live stock across every warehouse</li><li>${icon('receipt', 18)}Invoices, payments and profit in one place</li></ul></section>
+      <section class="login-art"><span class="login-glow" aria-hidden="true"></span>
+        <div class="login-brand"><span class="logo-sun big">${icon('sun', 28)}</span><div><b>${c.name}</b><small>${c.tagline}</small></div></div>
+        <div class="login-mid"><h2>Sales, stock and service in one place</h2><p>Products, warehouses, quotations, invoices, purchasing and installations — shared by the whole team.</p></div>
+        <ul class="login-points"><li>${icon('panel', 18)}<span>Size solar systems and quote in minutes</span></li><li>${icon('layers', 18)}<span>Live stock across every warehouse</span></li><li>${icon('receipt', 18)}<span>Invoices, payments and profit, always up to date</span></li></ul></section>
       <section class="login-form-wrap"><form class="login-form" novalidate autocomplete="on">
         <h1>Sign in</h1><p class="muted">Use your team account to continue.</p>
         ${msg ? h`<p class="notice">${msg}</p>` : ''}
